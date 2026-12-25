@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111419">
+  <title>geral • Chat do dada</title>
+  <link rel="icon" href="/ghost.svg">
+  <link rel="preload" as="font" href="/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <button id="shade" aria-label="Fechar menu" hidden></button>
+  <aside id="sidebar">
+    <div class="brand"><img src="/ghost.svg" alt="">dada<button class="icon mobile" id="closeMenu" aria-label="Fechar menu" data-icon="x"></button></div>
+    <nav>
+      <button id="channels" aria-expanded="true" aria-controls="links">Canais <i data-icon="down"></i></button>
+      <div id="links">
+        <button id="general" class="active" aria-current="page"><i data-icon="hash"></i>geral<span id="indicator"></span></button>
+        <button id="saved"><i data-icon="bookmark"></i>Salvas<span id="amount"></span></button>
+      </div>
+    </nav>
+    <div class="art" aria-hidden="true"><img src="/ghost.svg" alt=""></div>
+    <section class="profile">
+      <div class="person"><i data-icon="user"></i><img src="/avatar.svg" alt="" hidden></div>
+      <div><strong id="identity">Visitante</strong><small id="role">Somente leitura</small></div>
+      <button class="icon" id="config" aria-label="Configurações" title="Configurações" data-icon="settings"></button>
+    </section>
+  </aside>
+  <main>
+    <header>
+      <button class="icon mobile" id="menu" aria-label="Abrir menu" data-icon="menu"></button>
+      <i id="symbol" data-icon="hash"></i><h1 id="title">geral</h1>
+      <span class="presence"><span id="status">Conectando</span></span>
+      <div id="searchBox"><i data-icon="search"></i><input type="search" id="search" placeholder="Buscar mensagens" aria-label="Buscar nas mensagens carregadas"><kbd>Ctrl K</kbd></div>
+      <button class="icon" id="find" aria-label="Buscar mensagens" data-icon="search"></button>
+      <button id="sound"><i data-icon="bell"></i><span>Ativar som</span></button>
+    </header>
+    <div id="timeline" tabindex="0" aria-label="Histórico">
+      <div id="banner">
+        <h2>Chat do dada<svg viewBox="0 0 35 32" aria-hidden="true"><path fill="currentColor" d="M10 7h3v6h3v3h6v3h-6v3h-3v6h-3v-6H7v-3H1v-3h6v-3h3zM26 0h2v5h5v2h-5v5h-2V7h-5V5h5zm1 23h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></h2>
+        <p>Avisos e novidades em tempo real.</p>
+      </div>
+      <button id="more" hidden>Carregar mensagens anteriores</button>
+      <div id="list" role="log" aria-label="Mensagens"></div>
+      <div id="empty" hidden><i data-icon="chat"></i><strong></strong><p></p></div>
+    </div>
+    <div class="jump"><button id="jump" hidden>Novas mensagens <i data-icon="arrow"></i></button></div>
+    <footer>
+      <div id="locked"><i data-icon="lock"></i><span>Apenas o <b>dada</b> pode enviar mensagens<span class="long"> neste canal</span>.</span>
+      <button id="enter" class="primary"><i data-icon="login"></i>Entrar como dada</button></div>
+      <form id="composer" hidden>
+        <textarea maxlength="2000" rows="1" placeholder="Enviar uma mensagem em #geral" aria-label="Mensagem" required></textarea>
+        <small id="length"></small><button class="primary" aria-label="Enviar mensagem" data-icon="send"></button>
+      </form>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <dialog id="login">
+    <button class="icon close" data-icon="x" aria-label="Fechar"></button>
+    <img src="/avatar.svg" class="avatar" alt="">
+    <h2>Entrar como dada</h2><p>Digite sua senha para enviar mensagens.</p>
+    <form id="auth">
+      <label for="password">Senha</label>
+      <div class="field"><input type="password" autocomplete="current-password" placeholder="Sua senha" id="password" maxlength="256" required><button class="icon" id="eye" type="button" aria-label="Mostrar senha" data-icon="eye"></button></div>
+      <div role="alert" id="error"></div>
+      <button class="primary">Entrar</button>
+    </form>
+  </dialog>
+  <dialog id="prefs">
+    <button class="icon close" data-icon="x" aria-label="Fechar"></button>
+    <h2>Configurações</h2><p>Notificações deste navegador</p>
+    <label for="volume">Volume <span id="pct"></span></label>
+    <input type="range" id="volume" min="1" max="100">
+    <button class="secondary" id="preview"><i data-icon="volume"></i>Testar som</button>
+    <button class="primary" id="account">Entrar como dada</button>
+  </dialog>
+  <dialog id="confirm">
+    <h2>Apagar mensagem?</h2><p>Ela será removida do chat para todos.</p>
+    <button id="remove" class="primary">Apagar mensagem</button><button class="secondary close">Cancelar</button>
+  </dialog>
+</body>
+</html>
